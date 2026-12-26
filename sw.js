@@ -1,4 +1,4 @@
-const CACHE_NAME="ai-tools-hub-v7-1";
+const CACHE_NAME="ai-tools-hub-v7-2";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));

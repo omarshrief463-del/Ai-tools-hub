@@ -18,3 +18,6 @@ AI Tools Hub 7.0:
 - Settings for theme, optional ambient synthesized audio, and update check.
 - Service worker updated for network-first app shell and automatic updates.
 - Replaced discontinued Tome presentation listing with Pitch.
+
+
+Version 7.2 visual refresh: mobile-first compact layout adapted from Football Quiz Pro v21.0.4. Desktop content max width 900px; mobile side gutters 12px; two-column categories and single-column tool cards; navy/cyan/violet/gold accents.
