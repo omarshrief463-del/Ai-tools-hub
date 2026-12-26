@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d1b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>AI Tools Hub 6.0 — اكتشف أدوات الذكاء الاصطناعي</title>
+  <meta name="theme-color" content="#090d1b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>AI Tools Hub 7.0 — اكتشف أدوات الذكاء الاصطناعي</title>
   <meta name="description" content="اكتشف أفضل أدوات الذكاء الاصطناعي للكتابة والتصميم والصوت والإنتاجية.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -134,6 +134,39 @@ dialog{max-width:calc(100vw - 16px)}
   .admin-form input,.admin-form select,.admin-form textarea{min-width:0}
 }
 
+
+/* 7.0 settings, contrast and accessible controls */
+.settings-btn{border:1px solid #63e5d0;background:linear-gradient(135deg,#174d50,#22345a);color:#eafffc;border-radius:10px;padding:9px 13px;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 5px 18px #20cdb522}
+.header-actions button,.primary-btn,.admin-secondary,.chip,.compare-open,.visit{transition:filter .15s,transform .15s}
+.header-actions button:hover,.primary-btn:hover,.admin-secondary:hover,.chip:hover,.compare-open:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.primary-btn{background:linear-gradient(135deg,#b9aaff,#70e7d4);color:#101629;box-shadow:0 5px 18px #7c70e633}
+.visit{display:inline-flex;align-items:center;justify-content:center;background:#174b4b;color:#aaffef;border:1px solid #42d9c555;border-radius:9px;padding:8px 12px;min-height:36px}
+.tool-actions button,.tool-actions a{min-height:36px}
+.settings-card{text-align:right!important;padding:25px!important}
+.settings-card h2{text-align:center}.settings-card>p{text-align:center}
+.setting-row,.settings-update{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid #ffffff15}
+.setting-row span,.settings-update div{display:flex;flex-direction:column;gap:3px}
+.setting-row b,.settings-update b{font-size:12px;color:#f5f7ff}
+.setting-row small,.settings-update small{font-size:10px;color:#aeb9d0;line-height:1.6}
+.setting-row select{background:#0c1427;color:#fff;border:1px solid #ffffff2b;border-radius:8px;padding:9px;max-width:145px}
+.setting-row input{width:20px;height:20px;accent-color:#62e3d0}
+.settings-update .primary-btn{margin:0;white-space:nowrap}
+.settings-note{font-size:10px!important;color:#aeb9d0!important;background:#ffffff08;border-radius:9px;padding:10px;text-align:right!important}
+body.theme-teal{--accent:#56e6d1;background:#07151b}
+body.theme-teal .brand-mark{background:linear-gradient(135deg,#087e83,#4be0c5)}
+body.theme-teal .hero h1 span{background-image:linear-gradient(90deg,#70e9d9,#b0f1d8)}
+body.theme-teal .primary-btn{background:linear-gradient(135deg,#8af0dc,#4ccbbb)}
+body.theme-light{background:#f2f5fb;color:#18243a}
+body.theme-light .topbar{border-color:#14243a20}
+body.theme-light .topbar nav,body.theme-light .hero>p,body.theme-light .hero-meta,body.theme-light footer{color:#56647c}
+body.theme-light .tool-card,body.theme-light .category-card,body.theme-light .daily-pick,body.theme-light .cta,body.theme-light .admin-panel{background:#fff;color:#18243a;border-color:#d9e0ee}
+body.theme-light .tool-card p,body.theme-light .tool-title span,body.theme-light .daily-copy p,body.theme-light .cta p{color:#53627a}
+body.theme-light .hero-search,body.theme-light .filters select{background:#fff;color:#18243a;border-color:#cbd5e5}
+body.theme-light .hero-search input{color:#18243a}
+body.theme-light .chip{background:#e9edf7;color:#34425a;border-color:#d3dcec}
+body.theme-light .section-heading h2,body.theme-light .cta h2{color:#18243a}
+@media(max-width:600px){.settings-btn{font-size:9px;padding:8px 8px}.settings-card{padding:22px 15px!important}.settings-update{align-items:flex-start;flex-direction:column}.settings-update .primary-btn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -141,7 +174,7 @@ dialog{max-width:calc(100vw - 16px)}
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">✦</span><span>AI Tools <b>Hub</b></span></a>
     <nav><a href="#explore" data-i18n="browse">استكشف الأدوات</a><a href="#categories" data-i18n="categories">التصنيفات</a><a href="#about" data-i18n="about">عن المنصة</a></nav>
-    <div class="header-actions"><button class="lang-btn" id="langBtn">EN</button><button class="install-btn" id="installBtn" type="button">⬇ تثبيت التطبيق</button><button class="login-btn" id="loginBtn" data-i18n="login">تسجيل الدخول</button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
+    <div class="header-actions"><button class="lang-btn" id="langBtn">EN</button><button class="install-btn" id="installBtn" type="button">⬇ تثبيت التطبيق</button><button class="settings-btn" id="settingsBtn" type="button">⚙ الإعدادات</button><button class="login-btn" id="loginBtn" data-i18n="login">تسجيل الدخول</button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
   </header>
   <main>
     <section class="hero">
@@ -181,6 +214,19 @@ dialog{max-width:calc(100vw - 16px)}
     <div class="admin-tools-list" id="adminToolsList"></div>
   </section>
   <dialog id="toolDetailsDialog"><div class="dialog-card"><button class="dialog-close" id="detailsClose" aria-label="إغلاق">×</button><div class="brand-mark big" id="detailsIcon">✦</div><h2 id="detailsName"></h2><p id="detailsMaker"></p><p id="detailsDescription"></p><div class="detail-actions"><a id="detailsVisit" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي ↗</a><button id="detailsFavorite" class="admin-secondary">☆ إضافة للمفضلة</button></div></div></dialog>
+  
+<dialog id="settingsDialog">
+ <div class="dialog-card settings-card">
+  <button class="dialog-close" id="settingsClose" aria-label="إغلاق">×</button>
+  <div class="brand-mark big">⚙</div><h2>إعدادات التطبيق</h2>
+  <p>تحكم في شكل الموقع والصوت والتحديثات.</p>
+  <label class="setting-row"><span><b>المظهر</b><small>اختار ألوان الواجهة</small></span><select id="themeSetting"><option value="default">ليلي بنفسجي</option><option value="teal">ليلي تركواز</option><option value="light">فاتح</option></select></label>
+  <label class="setting-row"><span><b>الموسيقى الهادئة</b><small>نغمة خلفية أصلية قابلة للإيقاف</small></span><input id="musicSetting" type="checkbox"></label>
+  <div class="settings-update"><div><b>تحديث التطبيق</b><small id="updateStatus">يتم التحقق من وجود تحديثات تلقائياً.</small></div><button class="primary-btn" id="updateNowBtn" type="button">↻ حدّث الآن</button></div>
+  <p class="settings-note">الموسيقى لا تبدأ تلقائياً؛ لازم تفعّلها بنفسك. والتحديث قد يعيد تحميل الصفحة بعد تثبيت النسخة الجديدة.</p>
+ </div>
+</dialog>
+
   <dialog id="loginDialog"><div class="dialog-card auth-card"><button class="dialog-close" id="authClose" aria-label="إغلاق">×</button><div class="brand-mark big">✦</div><h2>حسابك في AI Tools Hub</h2><p id="authHint">أنشئ حساباً محلياً لحفظ المفضلة على هذا الجهاز.</p><p class="auth-local-note">تنبيه: الحساب المحلي يعمل على هذا الجهاز فقط، وليس تسجيل دخول آمناً أو مزامنة سحابية.</p><label>البريد الإلكتروني<input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></label><label>كلمة المرور<input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل"></label><div class="auth-actions"><button class="primary-btn" id="signInBtn">تسجيل الدخول</button><button class="admin-secondary" id="signUpBtn">إنشاء حساب</button></div><button class="auth-logout" id="signOutBtn" hidden>تسجيل الخروج</button><p id="authStatus" class="auth-status" role="status"></p></div></dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
@@ -230,7 +276,7 @@ const defaultTools = [
 ,{id:"framer-ai",name:"Framer AI",maker:"Framer",cat:"design",icon:"◈",desc:"إنشاء وتصميم صفحات مواقع ويب بمساعدة الذكاء الاصطناعي.",url:"https://www.framer.com/ai/",featured:37}
 ,{id:"removebg",name:"remove.bg",maker:"Kaleido",cat:"image",icon:"◉",desc:"إزالة خلفيات الصور تلقائياً وتجهيز صور المنتجات والتصميم.",url:"https://www.remove.bg",featured:38}
 ,{id:"deepseek",name:"DeepSeek",maker:"DeepSeek",cat:"writing",icon:"✳",desc:"مساعد محادثة ونماذج للاستدلال والبرمجة والمهام النصية.",url:"https://chat.deepseek.com",featured:39}
-,{id:"tome",name:"Tome",maker:"Tome",cat:"productivity",icon:"▤",desc:"أداة لإنشاء قصص وعروض ومحتوى بصري مدعوم بالذكاء الاصطناعي.",url:"https://tome.app",featured:40}
+,{id:"pitch",name:"Pitch",maker:"Pitch",cat:"productivity",icon:"P",desc:"منصة لإنشاء العروض التقديمية بالذكاء الاصطناعي وتحريرها والتعاون عليها.",url:"https://pitch.com/",featured:40}
 ];
 let tools = (() => { try { const saved = JSON.parse(localStorage.getItem("aih_tools_v1")); if(!Array.isArray(saved))return [...defaultTools];
     const byId=new Map(saved.map(item=>[item.id,item]));
@@ -459,6 +505,80 @@ installBtn.onclick=async()=>{
  else{alert("لو زر التثبيت غير ظاهر، افتح قائمة المتصفح ⋮ ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");}
 };
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline setup:",err)));
+
+
+// AI Tools Hub 7.0: settings, original ambient sound, and app updates.
+const settingsDialog=$("#settingsDialog");
+const savedTheme=localStorage.getItem("aih_theme_v1")||"default";
+const themeSetting=$("#themeSetting"),musicSetting=$("#musicSetting");
+function applyTheme(theme){
+ document.body.classList.remove("theme-teal","theme-light");
+ if(theme==="teal")document.body.classList.add("theme-teal");
+ if(theme==="light")document.body.classList.add("theme-light");
+ localStorage.setItem("aih_theme_v1",theme);
+ if(themeSetting)themeSetting.value=theme;
+}
+applyTheme(savedTheme);
+$("#settingsBtn").onclick=()=>{themeSetting.value=localStorage.getItem("aih_theme_v1")||"default";musicSetting.checked=localStorage.getItem("aih_music_v1")==="on";settingsDialog.showModal();};
+$("#settingsClose").onclick=()=>settingsDialog.close();
+themeSetting.onchange=()=>applyTheme(themeSetting.value);
+
+// Original synthesized ambient tones; audio only starts after an explicit user action.
+let ambientCtx=null,ambientNodes=[],ambientTimer=null,ambientStep=0;
+function stopAmbient(){
+ if(ambientTimer){clearInterval(ambientTimer);ambientTimer=null;}
+ ambientNodes.forEach(n=>{try{n.stop?.();n.disconnect?.();}catch(e){}});
+ ambientNodes=[];
+ if(ambientCtx){ambientCtx.close().catch(()=>{});ambientCtx=null;}
+}
+async function startAmbient(){
+ const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContextClass){alert("المتصفح لا يدعم تشغيل الصوت.");musicSetting.checked=false;return;}
+ stopAmbient();
+ ambientCtx=new AudioContextClass();
+ await ambientCtx.resume();
+ const master=ambientCtx.createGain();master.gain.value=.055;master.connect(ambientCtx.destination);
+ const melody=[261.63,329.63,392,329.63,293.66,349.23,440,392,261.63,329.63,392,523.25,440,392,329.63,293.66];
+ ambientStep=0;
+ const playNote=()=>{
+  if(!ambientCtx)return;
+  const now=ambientCtx.currentTime;
+  const osc=ambientCtx.createOscillator(),env=ambientCtx.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(melody[ambientStep%melody.length],now);
+  env.gain.setValueAtTime(.0001,now);env.gain.exponentialRampToValueAtTime(.22,now+.035);env.gain.exponentialRampToValueAtTime(.0001,now+.62);
+  osc.connect(env);env.connect(master);osc.start(now);osc.stop(now+.65);
+  ambientStep++;
+ };
+ playNote();ambientTimer=setInterval(playNote,720);
+}
+musicSetting.onchange=async()=>{
+ if(musicSetting.checked){await startAmbient();localStorage.setItem("aih_music_v1","on");}
+ else{stopAmbient();localStorage.setItem("aih_music_v1","off");}
+};
+musicSetting.checked=false;
+
+// Refresh/update controls: check the service worker and activate its newest version.
+let appRegistration=null,updateReloading=false;
+function updateMessage(message){const el=$("#updateStatus");if(el)el.textContent=message;}
+async function checkAppUpdate(manual=false){
+ if(!("serviceWorker" in navigator)){updateMessage("التحديث التلقائي غير مدعوم في هذا المتصفح.");if(manual)location.reload();return;}
+ try{
+  appRegistration=appRegistration||await navigator.serviceWorker.getRegistration("./");
+  if(!appRegistration)appRegistration=await navigator.serviceWorker.register("./sw.js");
+  await appRegistration.update();
+  if(appRegistration.waiting){updateMessage("تم العثور على تحديث. جارٍ تثبيته...");appRegistration.waiting.postMessage({type:"SKIP_WAITING"});return;}
+  updateMessage(manual?"أنت تستخدم أحدث إصدار حالياً.":"تم فحص التحديثات؛ التطبيق محدث.");
+  if(manual){setTimeout(()=>location.reload(),350);}
+ }catch(error){updateMessage("تعذر فحص التحديث الآن. تأكد من اتصال الإنترنت.");if(manual)setTimeout(()=>location.reload(),350);}
+}
+$("#updateNowBtn").onclick=()=>{updateMessage("جارٍ البحث عن تحديث...");checkAppUpdate(true);};
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(updateReloading)return;updateReloading=true;location.reload();
+ });
+ window.addEventListener("load",()=>setTimeout(()=>checkAppUpdate(false),1800));
+ setInterval(()=>{if(document.visibilityState==="visible")checkAppUpdate(false);},5*60*1000);
+}
 
 renderAll();
 initializeCloud();

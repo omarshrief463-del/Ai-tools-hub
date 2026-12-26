@@ -12,3 +12,9 @@ IMPORTANT ABOUT LOGIN:
 PUBLISH:
 Upload all files in this folder to the GitHub repository root.
 The site must be served over HTTPS for PWA installation and service workers.
+
+
+AI Tools Hub 7.0:
+- Settings for theme, optional ambient synthesized audio, and update check.
+- Service worker updated for network-first app shell and automatic updates.
+- Replaced discontinued Tome presentation listing with Pitch.
