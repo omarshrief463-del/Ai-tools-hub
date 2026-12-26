@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "AI Tools Hub",
+  "short_name": "AI Tools Hub",
+  "description": "دليل أدوات الذكاء الاصطناعي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090d1b",
+  "theme_color": "#090d1b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

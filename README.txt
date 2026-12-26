@@ -1,25 +1,14 @@
-AI Tools Hub 5.1
+AI Tools Hub 6.0
 ================
+Mobile-first update with local demo accounts, installable PWA support, offline shell, and 40 AI tools.
 
-A responsive Arabic/English directory for discovering AI tools.
+IMPORTANT ABOUT LOGIN:
+- Without Supabase/backend configured, sign-up/sign-in is local to this browser/device.
+- Password hashes are stored locally, but this is NOT secure production authentication.
+- Accounts and favorites do not sync between devices and can be lost when browser data is cleared.
+- For real secure accounts and cross-device sync, configure Supabase later.
+- Never place a service_role/secret key in this website.
 
-What's included
-- 30 curated AI tool entries across writing, image, video, audio, research, design and productivity.
-- Search, category filters, favorites, tool details and Arabic/English switching.
-- Daily tool recommendation.
-- Sort by curated order, name, newest locally added, or most visited on this device.
-- Local visit/favorites statistics and a local admin workspace for managing the directory.
-- Optional Supabase integration files are included, but cloud connection is NOT configured in this package.
-
-Quick start
-1. Extract the ZIP.
-2. Open AI-Tools-Hub/index.html in a modern browser, or upload the contents of the AI-Tools-Hub folder to your static hosting provider.
-3. No build step is required.
-
-Important limitations
-- Favorites, visit counts, and admin edits are stored in this browser only until Supabase is configured.
-- The local admin workspace is not a secure public admin system. Do not rely on it to protect a live public site.
-- Tool names, descriptions and links are directory information; availability, pricing and account requirements can change at each provider.
-- No tool is represented as universally free.
-
-Supabase setup is optional. See SETUP.txt and supabase-schema.sql when you are ready.
+PUBLISH:
+Upload all files in this folder to the GitHub repository root.
+The site must be served over HTTPS for PWA installation and service workers.

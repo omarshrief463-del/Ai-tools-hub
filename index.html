@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d1b"><title>AI Tools Hub 5.2 — اكتشف أدوات الذكاء الاصطناعي</title>
+  <meta name="theme-color" content="#090d1b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>AI Tools Hub 6.0 — اكتشف أدوات الذكاء الاصطناعي</title>
   <meta name="description" content="اكتشف أفضل أدوات الذكاء الاصطناعي للكتابة والتصميم والصوت والإنتاجية.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -70,6 +70,36 @@
 .compare-field a{color:#80e5d4;font-weight:800}
 }
 @media(min-width:521px){.compare-cards{display:none}}
+
+/* 6.0 mobile-first refinements */
+.install-btn{border:1px solid #59d9c766;background:#59d9c71a;color:#8cebdc;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+.install-btn[hidden]{display:none}
+.auth-local-note{font-size:10px!important;line-height:1.8!important;color:#f0c879!important;background:#f0c87912;border:1px solid #f0c87933;padding:9px 11px;border-radius:9px}
+@media(max-width:600px){
+ body{overflow-x:hidden}.topbar{height:auto;min-height:64px;padding:9px 12px;gap:7px;flex-wrap:wrap}
+ .topbar .brand{font-size:15px;flex:1;min-width:115px}.header-actions{gap:5px;display:flex;align-items:center}
+ .header-actions button{font-size:10px;padding:8px 9px}.login-btn{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+ .hero{padding:54px 16px 38px;min-height:390px}.hero h1{font-size:clamp(30px,9vw,39px);line-height:1.35}
+ .hero-search{width:100%;min-width:0}.hero-meta{flex-wrap:wrap}
+ .daily-pick{margin:0 12px 18px;padding:13px;border-radius:14px}
+ .category-section,.tools-section{padding:25px 12px 32px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tools-grid{grid-template-columns:minmax(0,1fr);gap:12px}.tool-card{width:100%;min-width:0;padding:15px;border-radius:15px}
+ .tool-card p{font-size:12px;line-height:1.9}.tool-bottom{align-items:flex-start;gap:9px;flex-direction:column}
+ .tool-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .tool-actions>*{min-width:0;text-align:center;padding:8px 4px;font-size:10px}
+ .chips{display:flex;overflow-x:auto;max-width:100%;padding-bottom:8px;scrollbar-width:thin}.chips .chip{flex:0 0 auto}
+ .directory-actions{gap:8px;flex-wrap:wrap}.compare-bar{bottom:8px;margin:0 8px 10px}
+ #loginDialog,#toolDetailsDialog,#compareDialog{width:calc(100% - 16px);max-width:none;max-height:90dvh}
+ #loginDialog .dialog-card,#toolDetailsDialog .dialog-card{padding:22px 15px}
+ .auth-card label{font-size:12px}.auth-card input{font-size:16px;min-height:46px}
+ .auth-actions{display:grid;grid-template-columns:1fr 1fr}.auth-actions button{min-height:43px;font-size:11px}
+ .cta{margin:8px 12px 30px;padding:18px;gap:14px}footer{padding:18px 12px;align-items:flex-start}
+ .admin-panel{margin:12px;padding:14px}
+}
+@media(max-width:360px){.topbar .brand{font-size:13px}.install-btn{font-size:9px;padding:7px}
+ .lang-btn,.login-btn{padding:7px}.hero h1{font-size:29px}.tool-actions{grid-template-columns:1fr 1fr}
+ .tool-actions .visit{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
@@ -77,7 +107,7 @@
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">✦</span><span>AI Tools <b>Hub</b></span></a>
     <nav><a href="#explore" data-i18n="browse">استكشف الأدوات</a><a href="#categories" data-i18n="categories">التصنيفات</a><a href="#about" data-i18n="about">عن المنصة</a></nav>
-    <div class="header-actions"><button class="lang-btn" id="langBtn">EN</button><button class="login-btn" id="loginBtn" data-i18n="login">تسجيل الدخول</button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
+    <div class="header-actions"><button class="lang-btn" id="langBtn">EN</button><button class="install-btn" id="installBtn" type="button">⬇ تثبيت التطبيق</button><button class="login-btn" id="loginBtn" data-i18n="login">تسجيل الدخول</button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
   </header>
   <main>
     <section class="hero">
@@ -117,7 +147,7 @@
     <div class="admin-tools-list" id="adminToolsList"></div>
   </section>
   <dialog id="toolDetailsDialog"><div class="dialog-card"><button class="dialog-close" id="detailsClose" aria-label="إغلاق">×</button><div class="brand-mark big" id="detailsIcon">✦</div><h2 id="detailsName"></h2><p id="detailsMaker"></p><p id="detailsDescription"></p><div class="detail-actions"><a id="detailsVisit" class="primary-btn" href="#" target="_blank" rel="noopener noreferrer">زيارة الموقع الرسمي ↗</a><button id="detailsFavorite" class="admin-secondary">☆ إضافة للمفضلة</button></div></div></dialog>
-  <dialog id="loginDialog"><div class="dialog-card auth-card"><button class="dialog-close" id="authClose" aria-label="إغلاق">×</button><div class="brand-mark big">✦</div><h2>حسابك في AI Tools Hub</h2><p id="authHint">سجّل الدخول أو أنشئ حساباً جديداً لحفظ مفضلتك.</p><label>البريد الإلكتروني<input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></label><label>كلمة المرور<input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل"></label><div class="auth-actions"><button class="primary-btn" id="signInBtn">تسجيل الدخول</button><button class="admin-secondary" id="signUpBtn">إنشاء حساب</button></div><button class="auth-logout" id="signOutBtn" hidden>تسجيل الخروج</button><p id="authStatus" class="auth-status" role="status"></p></div></dialog>
+  <dialog id="loginDialog"><div class="dialog-card auth-card"><button class="dialog-close" id="authClose" aria-label="إغلاق">×</button><div class="brand-mark big">✦</div><h2>حسابك في AI Tools Hub</h2><p id="authHint">أنشئ حساباً محلياً لحفظ المفضلة على هذا الجهاز.</p><p class="auth-local-note">تنبيه: الحساب المحلي يعمل على هذا الجهاز فقط، وليس تسجيل دخول آمناً أو مزامنة سحابية.</p><label>البريد الإلكتروني<input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></label><label>كلمة المرور<input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="6 أحرف على الأقل"></label><div class="auth-actions"><button class="primary-btn" id="signInBtn">تسجيل الدخول</button><button class="admin-secondary" id="signUpBtn">إنشاء حساب</button></div><button class="auth-logout" id="signOutBtn" hidden>تسجيل الخروج</button><p id="authStatus" class="auth-status" role="status"></p></div></dialog>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
 // Replace both placeholders using your Supabase project settings. Never put a service_role key here.
@@ -156,8 +186,22 @@ const defaultTools = [
  {id:"gamma",name:"Gamma",maker:"Gamma",cat:"design",icon:"G",desc:"إنشاء عروض تقديمية وصفحات ومستندات بتصميم سريع.",url:"https://gamma.app",featured:27},
  {id:"beautiful-ai",name:"Beautiful.ai",maker:"Beautiful.ai",cat:"design",icon:"B",desc:"إنشاء عروض تقديمية بتخطيطات وتصميمات ذكية.",url:"https://www.beautiful.ai",featured:28},
  {id:"cursor",name:"Cursor",maker:"Anysphere",cat:"productivity",icon:"⌘",desc:"محرر برمجي بمساعد ذكاء اصطناعي لفهم الشيفرة وتعديلها.",url:"https://cursor.com",featured:29},
- {id:"github-copilot",name:"GitHub Copilot",maker:"GitHub",cat:"productivity",icon:"⌘",desc:"مساعد برمجي لاقتراح الشيفرة وشرحها ودعم سير العمل.",url:"https://github.com/features/copilot",featured:30}];
-let tools = (() => { try { const saved = JSON.parse(localStorage.getItem("aih_tools_v1")); return Array.isArray(saved) ? saved : [...defaultTools]; } catch { return [...defaultTools]; } })();
+ {id:"github-copilot",name:"GitHub Copilot",maker:"GitHub",cat:"productivity",icon:"⌘",desc:"مساعد برمجي لاقتراح الشيفرة وشرحها ودعم سير العمل.",url:"https://github.com/features/copilot",featured:30}
+,{id:"notebooklm",name:"NotebookLM",maker:"Google",cat:"research",icon:"▤",desc:"مساعد بحث يعتمد على مصادرك وملفاتك لتنظيم المعرفة وإنشاء ملخصات.",url:"https://notebooklm.google.com",featured:31}
+,{id:"chatpdf",name:"ChatPDF",maker:"ChatPDF",cat:"research",icon:"▥",desc:"اسأل ملفات PDF واستخرج منها الملخصات والإجابات بسرعة.",url:"https://www.chatpdf.com",featured:32}
+,{id:"poe",name:"Poe",maker:"Quora",cat:"writing",icon:"✳",desc:"منصة تجمع نماذج ومساعدين محادثة من جهات مختلفة.",url:"https://poe.com",featured:33}
+,{id:"luma-dream-machine",name:"Luma Dream Machine",maker:"Luma AI",cat:"video",icon:"▶",desc:"إنشاء مقاطع فيديو من أوصاف نصية وصور ثابتة.",url:"https://lumalabs.ai/dream-machine",featured:34}
+,{id:"udio",name:"Udio",maker:"Udio",cat:"audio",icon:"♪",desc:"إنشاء مقاطع موسيقية وأغانٍ باستخدام وصف نصي.",url:"https://www.udio.com",featured:35}
+,{id:"lovable",name:"Lovable",maker:"Lovable",cat:"productivity",icon:"⌘",desc:"إنشاء تطبيقات ومواقع ويب بمساعدة الأوامر النصية.",url:"https://lovable.dev",featured:36}
+,{id:"framer-ai",name:"Framer AI",maker:"Framer",cat:"design",icon:"◈",desc:"إنشاء وتصميم صفحات مواقع ويب بمساعدة الذكاء الاصطناعي.",url:"https://www.framer.com/ai/",featured:37}
+,{id:"removebg",name:"remove.bg",maker:"Kaleido",cat:"image",icon:"◉",desc:"إزالة خلفيات الصور تلقائياً وتجهيز صور المنتجات والتصميم.",url:"https://www.remove.bg",featured:38}
+,{id:"deepseek",name:"DeepSeek",maker:"DeepSeek",cat:"writing",icon:"✳",desc:"مساعد محادثة ونماذج للاستدلال والبرمجة والمهام النصية.",url:"https://chat.deepseek.com",featured:39}
+,{id:"tome",name:"Tome",maker:"Tome",cat:"productivity",icon:"▤",desc:"أداة لإنشاء قصص وعروض ومحتوى بصري مدعوم بالذكاء الاصطناعي.",url:"https://tome.app",featured:40}
+];
+let tools = (() => { try { const saved = JSON.parse(localStorage.getItem("aih_tools_v1")); if(!Array.isArray(saved))return [...defaultTools];
+    const byId=new Map(saved.map(item=>[item.id,item]));
+    for(const item of defaultTools)if(!byId.has(item.id))byId.set(item.id,item);
+    return [...byId.values()]; } catch { return [...defaultTools]; } })();
 function persistTools(){ localStorage.setItem("aih_tools_v1", JSON.stringify(tools)); }
 const cats=[{id:"all",icon:"✦",ar:"كل الأدوات",en:"All tools"},{id:"writing",icon:"✎",ar:"الكتابة والمحادثة",en:"Writing & chat"},{id:"image",icon:"▧",ar:"الصور",en:"Image"},{id:"video",icon:"▶",ar:"الفيديو",en:"Video"},{id:"audio",icon:"♫",ar:"الصوت",en:"Audio"},{id:"research",icon:"⌕",ar:"البحث",en:"Research"},{id:"design",icon:"◈",ar:"التصميم",en:"Design"},{id:"productivity",icon:"▤",ar:"الإنتاجية",en:"Productivity"}];
 const words={ar:{browse:"استكشف الأدوات",categories:"التصنيفات",about:"عن المنصة",login:"تسجيل الدخول",eyebrow:"مركزك الذكي لاكتشاف أدوات المستقبل",heroTitle:'كل أدوات الذكاء الاصطناعي<br><span>في مكان واحد.</span>',heroText:"وفّر وقتك واكتشف الأدوات المناسبة لإنجاز أفكارك — من الكتابة والتصميم إلى الصوت والإنتاجية.",searchPlaceholder:"ابحث عن أداة، مهمة أو تصنيف...",availableTools:"أداة مختارة",updated:"دليل يتجدد باستمرار",freeFirst:"ابدأ مجاناً",browseBy:"تصفّح حسب",findYourTool:"اعثر على أداتك",allTools:"كل الأدوات ←",curated:"اختياراتنا لك",popularTools:"أدوات تستحق التجربة",yourIdeas:"أفكارك تستحق أدوات أقوى",ctaTitle:"ابدأ باستكشاف عالم الذكاء الاصطناعي.",ctaText:"دليل بسيط يساعدك تختار الأداة المناسبة بدون دوشة.",exploreNow:"استكشف الآن ↗",rights:"جميع الحقوق محفوظة.",disclaimer:"الأدوات وروابطها تتبع الجهات المطوّرة لها.",comingSoon:"الحسابات قريباً",loginSoonText:"نعمل على تجهيز تسجيل الدخول والمفضلة والمزامنة بين أجهزتك.",gotIt:"تمام"},en:{browse:"Explore tools",categories:"Categories",about:"About",login:"Sign in",eyebrow:"Your smart directory for the tools of tomorrow",heroTitle:'All AI tools<br><span>in one place.</span>',heroText:"Save time and discover tools that help turn your ideas into reality — from writing and design to audio and productivity.",searchPlaceholder:"Search a tool, task or category...",availableTools:"curated tools",updated:"A directory that keeps growing",freeFirst:"Start for free",browseBy:"BROWSE BY",findYourTool:"Find your tool",allTools:"All tools →",curated:"CURATED FOR YOU",popularTools:"Tools worth trying",yourIdeas:"Your ideas deserve better tools",ctaTitle:"Start exploring the world of AI.",ctaText:"A simple directory to help you find the right tool.",exploreNow:"Explore now ↗",rights:"All rights reserved.",disclaimer:"Tools and links belong to their respective providers.",comingSoon:"Accounts coming soon",loginSoonText:"Sign-in, favorites and device sync are on our roadmap.",gotIt:"Got it"}};
@@ -269,7 +313,7 @@ function updateAuthUI(){
   $("#loginBtn").textContent=currentUser ? (currentUser.email||"حسابي").split("@")[0] : "تسجيل الدخول";
   $("#signOutBtn").hidden=!currentUser;
   $("#openAdminBtn").hidden=!isAdmin;
-  $("#authHint").textContent=currentUser ? `تم تسجيل الدخول: ${currentUser.email}` : (supabaseReady ? "سجّل الدخول أو أنشئ حساباً جديداً لحفظ مفضلتك." : "أضف بيانات مشروع Supabase في بداية الملف لتفعيل الحسابات السحابية.");
+  $("#authHint").textContent=currentUser ? `تم تسجيل الدخول: ${currentUser.email}` : (supabaseReady ? "سجّل الدخول أو أنشئ حساباً جديداً لحفظ مفضلتك." : "أنشئ حساباً محلياً لحفظ المفضلة على هذا الجهاز.");
 }
 async function loadCloudTools(){
   if(!supabaseClient)return;
@@ -310,20 +354,38 @@ async function syncToolDelete(id){
   const {error}=await supabaseClient.from("tools").delete().eq("id",id);
   if(error)setAuthMessage("تعذر حذف الأداة من قاعدة البيانات: "+error.message,true);
 }
+async function localPasswordHash(password){
+  const bytes=new TextEncoder().encode(password);
+  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
 async function handleAuth(mode){
-  if(!supabaseClient){setAuthMessage("الحسابات غير مفعّلة بعد. راجع ملف SETUP.",true);return;}
-  const email=$("#authEmail").value.trim(),password=$("#authPassword").value;
-  if(!email||password.length<6){setAuthMessage("أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.",true);return;}
+  const email=$("#authEmail").value.trim().toLowerCase(),password=$("#authPassword").value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<6){setAuthMessage("أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف على الأقل.",true);return;}
   setAuthMessage("جارٍ تنفيذ الطلب...");
-  const result=mode==="signup"
-    ? await supabaseClient.auth.signUp({email,password})
-    : await supabaseClient.auth.signInWithPassword({email,password});
-  if(result.error){setAuthMessage(result.error.message,true);return;}
-  currentUser=result.data.user;
-  if(mode==="signup"&&!result.data.session){setAuthMessage("تم إنشاء الحساب. افحص بريدك لتأكيد التسجيل ثم سجّل الدخول.");return;}
-  await loadProfileAndFavorites();
-  await loadCloudTools();
-  setAuthMessage(mode==="signup"?"تم إنشاء الحساب وتسجيل الدخول.":"تم تسجيل الدخول بنجاح.");
+  if(supabaseClient){
+    const result=mode==="signup"?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});
+    if(result.error){setAuthMessage(result.error.message,true);return;}
+    currentUser=result.data.user;
+    if(mode==="signup"&&!result.data.session){setAuthMessage("تم إنشاء الحساب. افحص بريدك لتأكيد التسجيل ثم سجّل الدخول.");return;}
+    await loadProfileAndFavorites();await loadCloudTools();
+    setAuthMessage(mode==="signup"?"تم إنشاء الحساب وتسجيل الدخول.":"تم تسجيل الدخول بنجاح.");return;
+  }
+  if(!window.crypto?.subtle){setAuthMessage("المتصفح لا يدعم التشفير المطلوب. افتح الموقع عبر HTTPS وحدّث المتصفح.",true);return;}
+  const accounts=safeRead("aih_local_accounts_v1",{});
+  const hash=await localPasswordHash(password);
+  if(mode==="signup"){
+    if(accounts[email]){setAuthMessage("البريد ده مسجل بالفعل. سجّل الدخول بدلاً من إنشاء حساب جديد.",true);return;}
+    accounts[email]={hash,createdAt:Date.now()};
+    localStorage.setItem("aih_local_accounts_v1",JSON.stringify(accounts));
+    currentUser={email,local:true};localStorage.setItem("aih_local_session_v1",JSON.stringify({email}));
+    updateAuthUI();setAuthMessage("تم إنشاء حسابك المحلي بنجاح على هذا الجهاز.");
+  }else{
+    if(!accounts[email]||accounts[email].hash!==hash){setAuthMessage("البريد أو كلمة المرور غير صحيحة.",true);return;}
+    currentUser={email,local:true};localStorage.setItem("aih_local_session_v1",JSON.stringify({email}));
+    updateAuthUI();setAuthMessage("أهلاً بيك! تم تسجيل الدخول على هذا الجهاز.");
+  }
+  $("#authPassword").value="";
 }
 $("#loginBtn").onclick=()=>{updateAuthUI();$("#loginDialog").showModal();};
 $("#authClose").onclick=()=>$("#loginDialog").close();
@@ -331,11 +393,17 @@ $("#signInBtn").onclick=()=>handleAuth("signin");
 $("#signUpBtn").onclick=()=>handleAuth("signup");
 $("#signOutBtn").onclick=async()=>{
   if(supabaseClient)await supabaseClient.auth.signOut();
-  currentUser=null;isAdmin=false;favorites=new Set();updateAuthUI();renderTools();setAuthMessage("تم تسجيل الخروج.");
+  localStorage.removeItem("aih_local_session_v1");
+  currentUser=null;isAdmin=false;favorites=new Set(safeRead("aih_favs_v1",[]));updateAuthUI();renderTools();setAuthMessage("تم تسجيل الخروج.");
 };
 async function initializeCloud(){
   updateAuthUI();
-  if(!supabaseClient){console.info("Demo mode: configure Supabase URL and anon key to enable cloud features.");return;}
+  if(!supabaseClient){
+    const savedSession=safeRead("aih_local_session_v1",null);
+    const accounts=safeRead("aih_local_accounts_v1",{});
+    if(savedSession?.email&&accounts[savedSession.email])currentUser={email:savedSession.email,local:true};
+    updateAuthUI();return;
+  }
   const {data:{session}}=await supabaseClient.auth.getSession();
   currentUser=session?.user||null;
   if(currentUser)await loadProfileAndFavorites();
@@ -346,6 +414,17 @@ async function initializeCloud(){
     else setTimeout(async()=>{await loadProfileAndFavorites();await loadCloudTools();},0);
   });
 }
+
+let deferredInstallPrompt=null;
+const installBtn=$("#installBtn");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installBtn.hidden=false;});
+window.addEventListener("appinstalled",()=>{installBtn.hidden=true;deferredInstallPrompt=null;});
+installBtn.onclick=async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice?.outcome==="accepted")installBtn.hidden=true;}
+ else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){alert("لتثبيت الموقع على iPhone: اضغط مشاركة ثم Add to Home Screen.");}
+ else{alert("لو زر التثبيت غير ظاهر، افتح قائمة المتصفح ⋮ ثم اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");}
+};
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline setup:",err)));
 
 renderAll();
 initializeCloud();
