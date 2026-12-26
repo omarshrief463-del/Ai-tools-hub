@@ -1,0 +1,28 @@
+AI Tools Hub 5.1 — Setup
+========================
+
+RUN LOCALLY / PUBLISH
+1. Extract AI-Tools-Hub-5.1.zip.
+2. Open the AI-Tools-Hub folder.
+3. Open index.html to preview, or upload the files inside this folder to your static hosting provider.
+4. No build command is required.
+
+CURRENT MODE (NO CLOUD CONNECTION)
+- Supabase is intentionally left unconfigured.
+- Search, categories, tool details, daily recommendation, favorites, local visit counts and local tool management work in the browser.
+- Local data is stored in that browser/device. It does not automatically sync to other devices or users.
+- The admin workspace is a local demo only. It is not secure for public production use.
+
+OPTIONAL SUPABASE CONNECTION — DO THIS LATER
+1. Create a Supabase project.
+2. Open SQL Editor and run the full contents of supabase-schema.sql.
+3. In Supabase Authentication > URL Configuration, set your deployed website URL and allowed redirect URLs.
+4. In index.html, replace YOUR_SUPABASE_PROJECT_URL with the project's URL.
+5. Replace YOUR_SUPABASE_ANON_PUBLIC_KEY with the project's publishable key (sb_publishable_...) or legacy anon public key.
+6. Never put a service_role key or secret key in index.html.
+7. Publish the updated folder and test account creation, sign-in, favorites and admin access.
+8. To grant admin access, use the profile row for the correct user UUID and set role to admin. Do this only after reviewing the SQL policies and securing the project.
+
+NOTE
+- Do not use the local demo admin workspace as a substitute for server-side authorization.
+- Supabase integration is not active until the project credentials and SQL setup are completed and tested.
