@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d1b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>AI Tools Hub 7.0 — اكتشف أدوات الذكاء الاصطناعي</title>
+  <meta name="theme-color" content="#090d1b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>AI Tools Hub 7.1 — اكتشف أدوات الذكاء الاصطناعي</title>
   <meta name="description" content="اكتشف أفضل أدوات الذكاء الاصطناعي للكتابة والتصميم والصوت والإنتاجية.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -167,6 +167,20 @@ body.theme-light .chip{background:#e9edf7;color:#34425a;border-color:#d3dcec}
 body.theme-light .section-heading h2,body.theme-light .cta h2{color:#18243a}
 @media(max-width:600px){.settings-btn{font-size:9px;padding:8px 8px}.settings-card{padding:22px 15px!important}.settings-update{align-items:flex-start;flex-direction:column}.settings-update .primary-btn{width:100%}}
 
+
+.settings-fab{display:none;position:fixed;z-index:40;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));width:52px;height:52px;border:1px solid #62e4d2;background:linear-gradient(135deg,#7460e8,#20bfae);color:#fff;border-radius:17px;font-size:23px;font-weight:900;box-shadow:0 8px 28px #0008;cursor:pointer}
+@media(max-width:600px){
+ .settings-fab{display:grid;place-items:center}
+ .header-actions{gap:5px}
+ .topbar{padding-left:10px;padding-right:10px}
+ .brand{font-size:14px;gap:6px}
+ .brand-mark{width:30px;height:30px}
+ .lang-btn{display:none}
+ .header-actions .settings-btn{display:none}
+ .login-btn{font-size:10px;padding:8px 9px;white-space:nowrap}
+ .install-btn{font-size:9px;padding:8px 8px}
+}
+
 </style>
 </head>
 <body>
@@ -176,6 +190,7 @@ body.theme-light .section-heading h2,body.theme-light .cta h2{color:#18243a}
     <nav><a href="#explore" data-i18n="browse">استكشف الأدوات</a><a href="#categories" data-i18n="categories">التصنيفات</a><a href="#about" data-i18n="about">عن المنصة</a></nav>
     <div class="header-actions"><button class="lang-btn" id="langBtn">EN</button><button class="install-btn" id="installBtn" type="button">⬇ تثبيت التطبيق</button><button class="settings-btn" id="settingsBtn" type="button">⚙ الإعدادات</button><button class="login-btn" id="loginBtn" data-i18n="login">تسجيل الدخول</button><button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button></div>
   </header>
+  <button class="settings-fab" id="settingsFab" type="button" aria-label="فتح الإعدادات">⚙</button>
   <main>
     <section class="hero">
       <div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">مركزك الذكي لاكتشاف أدوات المستقبل</span></div>
@@ -507,7 +522,7 @@ installBtn.onclick=async()=>{
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline setup:",err)));
 
 
-// AI Tools Hub 7.0: settings, original ambient sound, and app updates.
+// AI Tools Hub 7.1: settings, original ambient sound, and app updates.
 const settingsDialog=$("#settingsDialog");
 const savedTheme=localStorage.getItem("aih_theme_v1")||"default";
 const themeSetting=$("#themeSetting"),musicSetting=$("#musicSetting");
@@ -521,6 +536,7 @@ function applyTheme(theme){
 applyTheme(savedTheme);
 $("#settingsBtn").onclick=()=>{themeSetting.value=localStorage.getItem("aih_theme_v1")||"default";musicSetting.checked=localStorage.getItem("aih_music_v1")==="on";settingsDialog.showModal();};
 $("#settingsClose").onclick=()=>settingsDialog.close();
+$("#settingsFab").onclick=()=>$("#settingsBtn").click();
 themeSetting.onchange=()=>applyTheme(themeSetting.value);
 
 // Original synthesized ambient tones; audio only starts after an explicit user action.
