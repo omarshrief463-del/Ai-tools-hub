@@ -100,6 +100,40 @@
  .lang-btn,.login-btn{padding:7px}.hero h1{font-size:29px}.tool-actions{grid-template-columns:1fr 1fr}
  .tool-actions .visit{grid-column:1/-1}}
 
+
+/* 6.1 emergency mobile viewport/overflow fix */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{min-width:0}
+*,*::before,*::after{box-sizing:border-box}
+.topbar,.hero,.category-section,.tools-section,footer,.daily-pick,.cta,.admin-panel,.compare-bar{width:100%;max-width:100%;min-width:0}
+.topbar{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.hero,.category-section,.tools-section{margin-left:auto;margin-right:auto}
+.hero>*{max-width:100%;min-width:0}
+.hero h1,.hero>p{overflow-wrap:anywhere}
+.hero-search{max-width:590px;width:100%;min-width:0}
+.category-grid,.tools-grid{width:100%;min-width:0}
+.category-card,.tool-card,.daily-pick,.cta{min-width:0}
+.daily-pick{width:calc(100% - 24px)}
+.cta{width:calc(100% - 24px)}
+.admin-panel{width:calc(100% - 24px)}
+.compare-bar{width:calc(100% - 16px)}
+dialog{max-width:calc(100vw - 16px)}
+@media(max-width:600px){
+  .hero{width:100%;padding-left:16px;padding-right:16px;text-align:center}
+  .hero h1{font-size:clamp(29px,8.5vw,38px);letter-spacing:-.8px}
+  .hero>p{max-width:100%;margin-left:auto;margin-right:auto}
+  .hero-meta{justify-content:center}
+  .daily-pick,.cta{margin-left:12px;margin-right:12px}
+  .category-section,.tools-section{padding-left:12px;padding-right:12px}
+  .section-heading{gap:10px;flex-wrap:wrap}
+  .filters{max-width:100%;display:flex;gap:6px;flex-wrap:wrap}
+  .filters select{max-width:calc(50vw - 24px);min-width:0}
+  .tool-card,.category-card{overflow-wrap:anywhere}
+  .compare-cards{width:100%;min-width:0}
+  .compare-tool-card{width:100%;min-width:0}
+  .admin-form input,.admin-form select,.admin-form textarea{min-width:0}
+}
+
 </style>
 </head>
 <body>
