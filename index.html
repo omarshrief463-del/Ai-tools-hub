@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090d1b"><title>AI Tools Hub 5.1 — اكتشف أدوات الذكاء الاصطناعي</title>
+  <meta name="theme-color" content="#090d1b"><title>AI Tools Hub 5.2 — اكتشف أدوات الذكاء الاصطناعي</title>
   <meta name="description" content="اكتشف أفضل أدوات الذكاء الاصطناعي للكتابة والتصميم والصوت والإنتاجية.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -55,7 +55,21 @@
 .compare-table th,.compare-table td{border-bottom:1px solid #ffffff16;padding:12px 9px;vertical-align:top;line-height:1.8}
 .compare-table th{color:#a99aff;width:24%;white-space:nowrap}.compare-table td{color:#d8deee}
 .compare-table a{color:#80e5d4;font-weight:800}
-@media(max-width:520px){.compare-bar{margin:0 12px 14px;flex-wrap:wrap}.compare-bar strong{min-width:55%}.compare-table{font-size:10px}.compare-table th{white-space:normal}}
+@media(max-width:520px){
+.compare-bar{margin:0 12px 14px;flex-wrap:wrap;padding:11px;gap:8px}.compare-bar strong{min-width:45%;font-size:11px}.compare-bar span{font-size:9px}.compare-open,.compare-bar .admin-secondary{padding:8px 10px;font-size:10px}
+#compareDialog{width:calc(100% - 20px);max-width:none;max-height:88dvh;margin:auto;overflow:auto;border-radius:15px}
+#compareDialog .dialog-card{padding:26px 13px 16px;text-align:right}
+#compareDialog .dialog-card h2{font-size:19px;margin:10px 0 5px}
+#compareDialog .dialog-card p{font-size:11px;line-height:1.8;margin:5px 0 12px}
+.compare-table{display:none}
+.compare-cards{display:grid;grid-template-columns:1fr;gap:11px;margin-top:13px}
+.compare-tool-card{min-width:0;border:1px solid #ffffff18;background:#10182b;border-radius:13px;padding:13px;text-align:right}
+.compare-tool-card h3{font-size:14px;margin:0 0 10px;color:#c6bbff;overflow-wrap:anywhere}
+.compare-field{padding:9px 0;border-top:1px solid #ffffff12;font-size:11px;line-height:1.8;overflow-wrap:anywhere;color:#d8deee}
+.compare-field strong{display:block;color:#9d91ed;font-size:10px;margin-bottom:2px}
+.compare-field a{color:#80e5d4;font-weight:800}
+}
+@media(min-width:521px){.compare-cards{display:none}}
 </style>
 </head>
 <body>
@@ -183,7 +197,9 @@ function openComparison(){
  if(compareSelection.length<2){alert("اختار أداتين على الأقل للمقارنة.");return;}
  const selected=compareSelection.map(id=>tools.find(t=>t.id===id)).filter(Boolean);
  const rows=[["الأداة",t=>escapeHtml(t.name)],["الشركة المطوّرة",t=>escapeHtml(t.maker)],["التصنيف",t=>escapeHtml(catName(t.cat))],["الوصف",t=>escapeHtml(t.desc)],["الموقع الرسمي",t=>`<a href="${safeUrl(t.url)}" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>`]];
- $("#compareContent").innerHTML=`<table class="compare-table"><tbody>${rows.map(([label,fn])=>`<tr><th>${label}</th>${selected.map(t=>`<td>${fn(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ const table=`<table class="compare-table"><tbody>${rows.map(([label,fn])=>`<tr><th>${label}</th>${selected.map(t=>`<td>${fn(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ const cards=`<div class="compare-cards">${selected.map(t=>`<article class="compare-tool-card"><h3>${escapeHtml(t.icon||"✦")} ${escapeHtml(t.name)}</h3>${rows.slice(1).map(([label,fn])=>`<div class="compare-field"><strong>${label}</strong>${fn(t)}</div>`).join("")}</article>`).join("")}</div>`;
+ $("#compareContent").innerHTML=table+cards;
  $("#compareDialog").showModal();
 }
 function renderAll(){renderCats();renderChips();renderTools();renderDailyPick();updateAdminStats()}
